@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --void: #04050d;
+  --ink: #dff6ff;
+  --cyan: #22e4ff;
+  --blue: #3b82f6;
+  --violet: #a65bff;
+  --hazard: #ff3d78;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-ink: var(--ink);
+  --color-neon: var(--cyan);
+  --color-electric: var(--blue);
+  --color-ultra: var(--violet);
+  --color-hazard: var(--hazard);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--void);
+  color: var(--ink);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Never let the playfield be selected or scrolled by touch gestures. */
+canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.glow-cyan {
+  text-shadow: 0 0 18px rgba(34, 228, 255, 0.65), 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(14, 20, 56, 0.72), rgba(7, 10, 30, 0.82));
+  border: 1px solid rgba(110, 160, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(34, 228, 255, 0.05), 0 20px 60px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.orb {
+  animation: drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+button {
+  touch-action: manipulation;
+}
